@@ -5,10 +5,10 @@
 //!
 //! # The reference is a device family, not a pedal, and that is the unusual thing here
 //!
-//! Every other effect in the collection copies one machine. This one copies a **component** — the
+//! Every other effect in the collection models one machine. This one models a **component** — the
 //! MN30xx bucket brigade — and the character comes from a chain of consequences the component
-//! imposes on whatever is built around it. Copying a DM-2 or a Memory Man was tried first and
-//! abandoned when the catalogue turned up the **MN3011**: a six-tap part sold as a reverb, whose
+//! imposes on whatever is built around it. Modelling one pedal was tried first and abandoned when
+//! the catalogue turned up the **MN3011**: a six-tap part sold as a reverb, whose
 //! taps are deliberately *"not in multiple proportion with each other"*. The most interesting thing
 //! the device can do was never in a famous pedal, and picking a pedal would have hidden it behind
 //! that pedal's three knobs.
