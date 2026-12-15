@@ -28,7 +28,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use egui::Ui;
-use mxm_ui::space::SPACE_5;
+use mxm_ui::space::GUTTER;
 use mxm_ui::theme::Tokens;
 use nice_plug::context::gui::GuiContext;
 use nice_plug::prelude::*;
@@ -40,11 +40,11 @@ use crate::telemetry::Telemetry;
 /// (`plans/plan-editor-standard.md` F1), which `tests::the_opening_size_is_the_budget_hugged`
 /// holds; `tests::the_panel_fits_the_editor` pins the height. The app bar compacts to that width
 /// (design system §3.1).
-const REFERENCE: (u32, u32) = (880, 472);
+const REFERENCE: (u32, u32) = (780, 385);
 
 /// The narrowest the window may be. Below this the card's controls stop being usable, which no
 /// arrangement fixes — there is only one card here, so there is nothing to rearrange (§4.3).
-const MINIMUM: (u32, u32) = (562, 400);
+const MINIMUM: (u32, u32) = (562, 385);
 
 /// Builds the editor. Called from `Plugin::editor`.
 pub fn create(
@@ -159,11 +159,11 @@ pub fn panel(
         .frame(
             egui::Frame::new()
                 .fill(tokens.canvas)
-                .inner_margin(egui::Margin::same(SPACE_5 as i8)),
+                .inner_margin(egui::Margin::same(GUTTER as i8)),
         )
         .show(ui, |ui| {
             let bottom = sections::cards(ui, tokens, params, telemetry, setter, text_entry);
-            ui.data_mut(|d| d.insert_temp(content_bottom_id(), bottom + SPACE_5));
+            ui.data_mut(|d| d.insert_temp(content_bottom_id(), bottom + GUTTER));
         });
 }
 
@@ -724,7 +724,7 @@ mod tests {
             .iter()
             .map(|item| item.card)
             .collect();
-        let floor = mxm_ui::flow::minimum_width(&cards) + 2.0 * SPACE_5;
+        let floor = mxm_ui::flow::minimum_width(&cards) + 2.0 * GUTTER;
         assert!(
             MINIMUM.0 as f32 >= floor,
             "the window may shrink to {} points and the widest card needs {floor}",
@@ -740,7 +740,7 @@ mod tests {
             .iter()
             .map(|item| item.card.floor)
             .sum();
-        let needed = floors + 2.0 * mxm_ui::flow::GAP + 2.0 * SPACE_5;
+        let needed = floors + 2.0 * mxm_ui::flow::GAP + 2.0 * GUTTER;
         assert!(
             REFERENCE.0 as f32 >= needed,
             "one row needs {needed} points and the window opens at {}",
